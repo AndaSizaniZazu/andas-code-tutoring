@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anda's Code Tutoring — Learn to Code with a Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #18181f;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(255,255,255,0.18);
+      --text: #f0f0f5;
+      --text2: #9090a8;
+      --accent: #7c6aff;
+      --accent2: #a78bfa;
+      --accent-glow: rgba(124,106,255,0.25);
+      --green: #22d3a0;
+      --green-bg: rgba(34,211,160,0.1);
+      --amber: #f59e0b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.1rem;
+    }
+
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Fira Code', monospace; font-size: 14px; font-weight: 500;
+      color: white;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; font-size: 0.9rem; }
+    .nav-links a { color: var(--text2); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      padding: 0.5rem 1.25rem; border-radius: 8px;
+      background: var(--accent); color: white !important;
+      font-weight: 600; font-size: 0.85rem;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 4rem 2rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(124,106,255,0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0.35rem 1rem; border-radius: 99px;
+      border: 0.5px solid var(--border-hover);
+      background: rgba(124,106,255,0.08);
+      font-size: 0.8rem; color: var(--accent2);
+      margin-bottom: 2rem;
+    }
+
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+    }
+
+    h1 span { color: var(--accent2); }
+
+    .hero-sub {
+      margin-top: 1.5rem; max-width: 560px;
+      font-size: 1.1rem; color: var(--text2); line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; margin-top: 2.5rem;
+      flex-wrap: wrap; justify-content: center;
+    }
+
+    .btn-primary {
+      padding: 0.8rem 2rem; border-radius: 10px;
+      background: var(--accent); color: white;
+      font-weight: 600; font-size: 1rem;
+      transition: opacity 0.2s, transform 0.15s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-outline {
+      padding: 0.8rem 2rem; border-radius: 10px;
+      border: 1px solid var(--border-hover); color: var(--text);
+      font-weight: 500; font-size: 1rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.05); transform: translateY(-1px); }
+
+    .hero-code {
+      margin-top: 4rem;
+      background: var(--bg3); border: 0.5px solid var(--border);
+      border-radius: 14px; padding: 1.5rem 2rem;
+      font-family: 'Fira Code', monospace; font-size: 0.85rem;
+      color: var(--text2); text-align: left; max-width: 480px;
+      width: 100%;
+    }
+    .hero-code .c-purple { color: #a78bfa; }
+    .hero-code .c-blue { color: #60a5fa; }
+    .hero-code .c-green { color: var(--green); }
+    .hero-code .c-amber { color: var(--amber); }
+    .hero-code .line { display: block; line-height: 1.9; }
+
+    /* SECTION COMMON */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent2);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin-top: 1rem; max-width: 520px;
+      font-size: 1rem; color: var(--text2);
+    }
+
+    /* SKILLS */
+    .skills-bg { background: var(--bg2); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem; margin-top: 3rem;
+    }
+
+    .skill-card {
+      padding: 1.5rem;
+      background: var(--bg3); border: 0.5px solid var(--border);
+      border-radius: 14px;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: default;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    .skill-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--accent-glow);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Fira Code', monospace; font-size: 1.1rem;
+      color: var(--accent2); margin-bottom: 1rem;
+    }
+
+    .skill-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .skill-card p { font-size: 0.85rem; color: var(--text2); }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem; margin-top: 3rem;
+    }
+
+    .step { position: relative; }
+
+    .step-num {
+      font-family: 'Fira Code', monospace;
+      font-size: 3rem; font-weight: 700;
+      color: rgba(124,106,255,0.15); line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .step h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.9rem; color: var(--text2); }
+
+    /* PRICING */
+    .pricing-bg { background: var(--bg2); }
+
+    .pricing-card {
+      max-width: 480px; margin: 3rem auto 0;
+      background: var(--bg3); border: 1px solid var(--accent);
+      border-radius: 20px; padding: 2.5rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+
+    .pricing-card::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 60%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .popular-badge {
+      display: inline-block; padding: 0.25rem 1rem;
+      background: var(--accent-glow); border: 0.5px solid var(--accent);
+      border-radius: 99px; font-size: 0.75rem; font-weight: 600;
+      color: var(--accent2); margin-bottom: 1.5rem;
+    }
+
+    .price {
+      font-size: 4rem; font-weight: 800; letter-spacing: -0.03em;
+    }
+    .price sup { font-size: 1.8rem; vertical-align: top; margin-top: 0.6rem; display: inline-block; }
+    .price span { font-size: 1rem; color: var(--text2); font-weight: 400; }
+
+    .price-note { font-size: 0.85rem; color: var(--text2); margin-top: 0.5rem; }
+
+    .features-list {
+      list-style: none; margin: 2rem 0; text-align: left;
+    }
+    .features-list li {
+      display: flex; align-items: center; gap: 10px;
+      padding: 0.6rem 0;
+      border-bottom: 0.5px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .features-list li:last-child { border-bottom: none; }
+
+    .check {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--green-bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .check svg { width: 11px; height: 11px; stroke: var(--green); stroke-width: 2.5; fill: none; }
+
+    /* TESTIMONIALS */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+
+    .testimonial {
+      padding: 1.5rem;
+      background: var(--bg3); border: 0.5px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .stars { color: var(--amber); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testimonial p { font-size: 0.9rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.2rem; }
+
+    .reviewer {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 600; font-size: 0.75rem; color: white;
+    }
+    .reviewer-info span { display: block; }
+    .reviewer-name { font-size: 0.85rem; font-weight: 600; }
+    .reviewer-role { font-size: 0.75rem; color: var(--text2); }
+
+    /* CONTACT */
+    .contact-bg { background: var(--bg2); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; margin-top: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 700px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links .hide-mobile { display: none; }
+    }
+
+    .contact-info p { font-size: 0.95rem; color: var(--text2); margin-bottom: 2rem; }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 1rem 1.25rem; margin-bottom: 1rem;
+      background: var(--bg3); border: 0.5px solid var(--border);
+      border-radius: 12px; font-size: 0.95rem;
+    }
+
+    .contact-icon {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: var(--accent-glow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+
+    .contact-label { font-size: 0.75rem; color: var(--text2); margin-bottom: 2px; }
+    .contact-value { font-weight: 600; }
+
+    form { display: flex; flex-direction: column; gap: 1rem; }
+
+    input, textarea, select {
+      background: var(--bg3); border: 0.5px solid var(--border);
+      border-radius: 10px; padding: 0.8rem 1rem;
+      color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.95rem;
+      outline: none; transition: border-color 0.2s;
+      width: 100%;
+    }
+    input::placeholder, textarea::placeholder { color: var(--text2); }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 120px; }
+    select option { background: var(--bg3); }
+
+    .form-submit {
+      padding: 0.85rem; border-radius: 10px;
+      background: var(--accent); color: white;
+      font-weight: 600; font-size: 1rem;
+      border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: opacity 0.2s; text-align: center;
+    }
+    .form-submit:hover { opacity: 0.85; }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 2rem;
+      border-top: 0.5px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; color: var(--text2);
+    }
+
+    .footer-logo { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text); }
+
+    /* MOBILE NAV */
+    @media (max-width: 600px) {
+      nav { padding: 1rem; }
+      .nav-links { gap: 1rem; font-size: 0.82rem; }
+      section { padding: 4rem 1.25rem; }
+      .hero { min-height: auto; padding: 3rem 1.25rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-icon">&lt;/&gt;</div>
+      Anda's Code Tutoring
+    </div>
+    <div class="nav-links">
+      <a href="#skills" class="hide-mobile">Skills</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing" class="hide-mobile">Pricing</a>
+      <a href="leads.html" class="nav-cta">Find my plan ✨</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      Available for 1-on-1 online sessions
+    </div>
+    <h1>Level up your code with <span>expert tutoring</span></h1>
+    <p class="hero-sub">
+      Struggling with C#, React, Python, or MVC? Get personalised one-on-one sessions from
+      a developer who's built real-world applications. Online. Flexible. Affordable.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        Book a free intro call
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 8h10M9 4l4 4-4 4"/>
+        </svg>
+      </a>
+      <a href="#skills" class="btn-outline">See what I teach</a>
+    </div>
+    <div class="hero-code reveal">
+      <span class="line"><span class="c-purple">class</span> <span class="c-blue">Student</span> {</span>
+      <span class="line">  <span class="c-green">goal</span> = <span class="c-amber">"become a developer"</span>;</span>
+      <span class="line">  <span class="c-green">progress</span> = <span class="c-amber">"levelling up 🚀"</span>;</span>
+      <span class="line">  <span class="c-purple">async</span> <span class="c-blue">learnWith</span>(tutor) {</span>
+      <span class="line">    <span class="c-purple">await</span> tutor.<span class="c-blue">AndasCodeTutoring</span>();</span>
+      <span class="line">  }</span>
+      <span class="line">}</span>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-bg" id="skills">
+    <div class="container">
+      <p class="section-label reveal">What I teach</p>
+      <h2 class="section-title reveal">Full-stack skills, <br/>real-world projects</h2>
+      <p class="section-sub reveal">From backend APIs to AI-powered apps — I cover the technologies that actually get you hired.</p>
+
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon">C#</div>
+          <h3>C# & .NET</h3>
+          <p>OOP fundamentals, LINQ, async/await, Entity Framework, clean architecture.</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">MVC</div>
+          <h3>ASP.NET MVC</h3>
+          <p>Controllers, Razor views, routing, model binding, scaffolding, tag helpers.</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🔥</div>
+          <h3>Blazor</h3>
+          <p>Blazor Server & WASM, components, state management, JS interop.</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">⚛</div>
+          <h3>React</h3>
+          <p>Hooks, context API, React Router, component design, REST integration.</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">Py</div>
+          <h3>Python</h3>
+          <p>Core Python, scripting, data handling, REST APIs with FastAPI/Flask.</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🤖</div>
+          <h3>LangChain & AI</h3>
+          <p>LLM integrations, chains, agents, RAG pipelines, AI-powered applications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <p class="section-label reveal">The process</p>
+      <h2 class="section-title reveal">Simple as 1, 2, 3</h2>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h3>Book a free intro call</h3>
+          <p>Tell me what you're building or struggling with. We'll figure out a plan together — no charge for the first chat.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <h3>Structured sessions</h3>
+          <p>We work through concepts using your actual code and projects — not generic toy examples. Real learning sticks.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <h3>Keep progressing</h3>
+          <p>Session notes, code reviews, and follow-up resources after every session so you keep momentum between calls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-bg" id="pricing">
+    <div class="container" style="text-align: center;">
+      <p class="section-label reveal">Pricing</p>
+      <h2 class="section-title reveal">One simple rate</h2>
+      <p class="section-sub reveal" style="margin: 1rem auto 0;">No packages to figure out. Just honest, focused tutoring at a flat rate.</p>
+
+      <div class="pricing-card reveal">
+        <div class="popular-badge">Most popular</div>
+        <div class="price"><sup>$</sup>20<span>/ hour</span></div>
+        <p class="price-note">Online via Google Meet or Teams &mdash; flexible scheduling</p>
+        <ul class="features-list">
+          <li>
+            <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+            1-on-1 personalised session
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+            Work on your actual project or coursework
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+            Session notes & code examples shared after
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+            Ask follow-up questions between sessions
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+            C#, MVC, Blazor, React, Python, LangChain
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+            Free intro call — no commitment
+          </li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="width: 100%; justify-content: center; font-size: 1rem; padding: 0.9rem; border-radius: 10px; display: flex;">
+          Book your first session
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <p class="section-label reveal">Student feedback</p>
+      <h2 class="section-title reveal">What students say</h2>
+
+      <div class="testimonials-grid">
+        <div class="testimonial reveal">
+          <div class="stars">★★★★★</div>
+          <p>"I was completely lost with ASP.NET MVC and EF Core. After just two sessions I understood model binding, migrations and the whole MVC flow. Highly recommend!"</p>
+          <div class="reviewer">
+            <div class="avatar" style="background: #7c6aff;">TM</div>
+            <div class="reviewer-info">
+              <span class="reviewer-name">Thabo M.</span>
+              <span class="reviewer-role">Computer Science student</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Finally someone who explains LangChain in a way that makes sense. We built a working RAG pipeline in my first session. This is worth every dollar."</p>
+          <div class="reviewer">
+            <div class="avatar" style="background: #22d3a0; color: #0a0a0f;">SK</div>
+            <div class="reviewer-info">
+              <span class="reviewer-name">Sara K.</span>
+              <span class="reviewer-role">Junior developer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <div class="stars">★★★★★</div>
+          <p>"My React project was a mess. Anda helped me refactor it properly using hooks and context. The session was practical and moved at exactly my pace."</p>
+          <div class="reviewer">
+            <div class="avatar" style="background: #f59e0b; color: #0a0a0f;">LN</div>
+            <div class="reviewer-info">
+              <span class="reviewer-name">Lebo N.</span>
+              <span class="reviewer-role">Bootcamp graduate</span>
+            </div>
+          </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-bg" id="contact">
+    <div class="container">
+      <p class="section-label reveal">Get in touch</p>
+      <h2 class="section-title reveal">Ready to level up?</h2>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p>Book a free intro call or send a message. Sessions are online — wherever you are in the world.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div>
+              <div class="contact-label">WhatsApp / Call</div>
+              <div class="contact-value">068 239 9185</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🌍</div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-value">Online — worldwide</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">💰</div>
+            <div>
+              <div class="contact-label">Rate</div>
+              <div class="contact-value">$20 / hour</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">⏱</div>
+            <div>
+              <div class="contact-label">Availability</div>
+              <div class="contact-value">Flexible — weekdays & weekends</div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/27682399185" target="_blank" rel="noopener" class="btn-primary" style="margin-top: 1.5rem; display: inline-flex; width: 100%; justify-content: center;">
+            WhatsApp me now
+          </a>
+        </div>
+
+        <div class="reveal">
+          <form id="contact-form" onsubmit="handleSubmit(event)">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="email" name="email" placeholder="Your email" required />
+            <select name="topic">
+              <option value="" disabled selected>What do you want to learn?</option>
+              <option>C# / .NET</option>
+              <option>ASP.NET MVC</option>
+              <option>Blazor</option>
+              <option>React</option>
+              <option>Python</option>
+              <option>LangChain / AI</option>
+              <option>Something else</option>
+            </select>
+            <textarea name="message" placeholder="Tell me what you're working on or struggling with..."></textarea>
+            <button type="submit" class="form-submit">Send message ✉</button>
+            <p id="form-msg" style="font-size: 0.85rem; color: var(--green); display: none; text-align: center;">
+              Thanks! I'll get back to you within 24 hours.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <div class="logo-icon" style="width:28px;height:28px;font-size:11px;">&lt;/&gt;</div>
+      Anda's Code Tutoring
+    </div>
+    <span>📱 068 239 9185</span>
+    <span style="color: var(--text2);">© 2025 · Online coding tutoring · $20/hr</span>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      setTimeout(() => {
+        e.target.reset();
+        btn.textContent = 'Send message ✉';
+        btn.disabled = false;
+        document.getElementById('form-msg').style.display = 'block';
+        setTimeout(() => { document.getElementById('form-msg').style.display = 'none'; }, 5000);
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find your learning path — Anda's Code Tutoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #18181f;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(255,255,255,0.18);
+      --text: #f0f0f5;
+      --text2: #9090a8;
+      --accent: #7c6aff;
+      --accent2: #a78bfa;
+      --accent-bg: rgba(124,106,255,0.12);
+      --green: #22d3a0;
+      --green-bg: rgba(34,211,160,0.12);
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; text-decoration: none; color: var(--text); }
+    .logo-icon { width: 32px; height: 32px; border-radius: 7px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Fira Code', monospace; font-size: 12px; color: white; }
+    .nav-back { font-size: 0.85rem; color: var(--text2); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .nav-back:hover { color: var(--text); }
+
+    /* HERO BAR */
+    .hero-bar {
+      text-align: center; padding: 3rem 2rem 2rem;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(124,106,255,0.12), transparent 70%);
+    }
+    .hero-bar h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero-bar p { margin-top: 0.75rem; color: var(--text2); font-size: 1rem; }
+    .step-dots { display: flex; gap: 8px; justify-content: center; margin-top: 1.5rem; }
+    .dot-step { width: 8px; height: 8px; border-radius: 50%; background: var(--border-hover); transition: background 0.3s, transform 0.3s; }
+    .dot-step.active { background: var(--accent); transform: scale(1.3); }
+    .dot-step.done { background: var(--green); }
+
+    /* CHAT WINDOW */
+    .chat-wrapper {
+      flex: 1; max-width: 680px; width: 100%; margin: 0 auto;
+      padding: 2rem 1.5rem 6rem;
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+
+    /* BUBBLE */
+    .bubble-row { display: flex; align-items: flex-end; gap: 10px; }
+    .bubble-row.user { flex-direction: row-reverse; }
+
+    .avatar-ai {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+
+    .bubble {
+      max-width: 80%; padding: 0.85rem 1.1rem;
+      border-radius: 16px; font-size: 0.95rem; line-height: 1.6;
+      animation: popIn 0.25s ease;
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.92) translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .bubble.ai {
+      background: var(--bg3); border: 0.5px solid var(--border);
+      border-bottom-left-radius: 4px;
+      color: var(--text);
+    }
+    .bubble.user {
+      background: var(--accent); color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    /* TYPING INDICATOR */
+    .typing { display: flex; align-items: center; gap: 5px; padding: 0.75rem 1rem; }
+    .typing span {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--text2); animation: bounce 1.2s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%,60%,100%{ transform: translateY(0);} 30%{ transform: translateY(-6px);} }
+
+    /* OPTIONS */
+    .options-row {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      padding-left: 42px;
+      animation: popIn 0.3s ease;
+    }
+
+    .option-btn {
+      padding: 0.55rem 1.1rem; border-radius: 99px;
+      border: 1px solid var(--border-hover); background: transparent;
+      color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.88rem;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .option-btn:hover { background: var(--accent-bg); border-color: var(--accent); transform: translateY(-1px); }
+    .option-btn.selected { background: var(--accent-bg); border-color: var(--accent); color: var(--accent2); }
+
+    /* TEXT INPUT ROW */
+    .input-row {
+      display: flex; gap: 8px; padding-left: 42px;
+      animation: popIn 0.3s ease;
+    }
+    .chat-input {
+      flex: 1; background: var(--bg3); border: 0.5px solid var(--border-hover);
+      border-radius: 10px; padding: 0.7rem 1rem;
+      color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.95rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .chat-input:focus { border-color: var(--accent); }
+    .chat-input::placeholder { color: var(--text2); }
+    .send-btn {
+      padding: 0.7rem 1.1rem; border-radius: 10px;
+      background: var(--accent); color: white; border: none;
+      font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: opacity 0.2s;
+    }
+    .send-btn:hover { opacity: 0.85; }
+
+    /* RESULT CARD */
+    .result-card {
+      background: var(--bg3); border: 1px solid var(--accent);
+      border-radius: 18px; padding: 2rem;
+      animation: popIn 0.4s ease;
+      position: relative; overflow: hidden;
+    }
+    .result-card::before {
+      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 50%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .result-tag {
+      display: inline-block; padding: 0.25rem 0.85rem;
+      background: var(--green-bg); border: 0.5px solid var(--green);
+      border-radius: 99px; font-size: 0.75rem; font-weight: 600;
+      color: var(--green); margin-bottom: 1.25rem;
+    }
+    .result-card h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .result-card p { font-size: 0.9rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.5rem; }
+
+    .plan-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.75rem; }
+    .plan-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 0.75rem 1rem;
+      background: var(--bg2); border: 0.5px solid var(--border);
+      border-radius: 10px; font-size: 0.88rem;
+    }
+    .plan-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--accent-bg); color: var(--accent2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .plan-item-text { color: var(--text); line-height: 1.5; }
+    .plan-item-sub { font-size: 0.8rem; color: var(--text2); margin-top: 2px; }
+
+    .cta-group { display: flex; flex-direction: column; gap: 10px; }
+
+    .btn-wa {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 1rem; border-radius: 12px;
+      background: #25d366; color: white;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-wa:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-call {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 0.85rem; border-radius: 12px;
+      border: 1px solid var(--border-hover); color: var(--text);
+      font-weight: 500; font-size: 0.95rem; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-call:hover { background: rgba(255,255,255,0.05); }
+
+    .rate-badge {
+      text-align: center; margin-top: 1rem;
+      font-size: 0.8rem; color: var(--text2);
+    }
+    .rate-badge strong { color: var(--text); }
+
+    /* PROGRESS BAR */
+    .progress-bar-wrap {
+      height: 2px; background: var(--border);
+      margin: 0 2rem;
+    }
+    .progress-bar {
+      height: 100%; background: var(--accent);
+      transition: width 0.4s ease; border-radius: 2px;
+    }
+
+    /* STICKY BOTTOM CTA */
+    .sticky-cta {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      padding: 1rem 1.5rem;
+      background: rgba(10,10,15,0.92); backdrop-filter: blur(12px);
+      border-top: 0.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem;
+    }
+    .sticky-info { font-size: 0.85rem; color: var(--text2); }
+    .sticky-info strong { color: var(--text); display: block; font-size: 0.9rem; }
+    .sticky-wa {
+      display: flex; align-items: center; gap: 8px;
+      padding: 0.6rem 1.25rem; border-radius: 99px;
+      background: #25d366; color: white;
+      font-weight: 600; font-size: 0.88rem;
+      text-decoration: none; white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .sticky-wa:hover { opacity: 0.85; }
+
+    @media (max-width: 500px) {
+      .chat-wrapper { padding: 1.5rem 1rem 6rem; }
+      .options-row, .input-row { padding-left: 0; }
+      .bubble { max-width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <div class="logo-icon">&lt;/&gt;</div>
+      Anda's Code Tutoring
+    </a>
+    <a class="nav-back" href="index.html">
+      ← Back to site
+    </a>
+  </nav>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progress" style="width: 0%"></div>
+  </div>
+
+  <div class="hero-bar">
+    <h1>Find your learning path</h1>
+    <p>Answer 5 quick questions — get a personalised plan in 60 seconds</p>
+    <div class="step-dots" id="step-dots"></div>
+  </div>
+
+  <div class="chat-wrapper" id="chat"></div>
+
+  <div class="sticky-cta">
+    <div class="sticky-info">
+      <strong>068 239 9185</strong>
+      WhatsApp or call anytime
+    </div>
+    <a class="sticky-wa" href="https://wa.me/27682399185" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp me
+    </a>
+  </div>
+
+  <script>
+    const TOTAL_STEPS = 5;
+    const state = { step: 0, answers: {}, name: '' };
+
+    const questions = [
+      {
+        id: 'name',
+        ai: "Hey! 👋 I'm Anda's smart booking assistant. I'll help match you with the right learning plan. What's your name?",
+        type: 'text',
+        placeholder: 'Type your name...',
+        key: 'name'
+      },
+      {
+        id: 'level',
+        ai: (s) => `Nice to meet you, ${s.name}! 🎉 First — what's your current coding experience?`,
+        type: 'options',
+        options: ['Complete beginner', 'I know basics', 'Intermediate dev', 'Working developer'],
+        key: 'level'
+      },
+      {
+        id: 'topic',
+        ai: 'What do you most want to learn or get help with?',
+        type: 'options',
+        options: ['C# / .NET', 'ASP.NET MVC', 'Blazor', 'React', 'Python', 'LangChain / AI'],
+        key: 'topic'
+      },
+      {
+        id: 'goal',
+        ai: "Great choice! What's your main goal right now?",
+        type: 'options',
+        options: ['Pass a course / exam', 'Build a project', 'Get a job', 'Upskill at work'],
+        key: 'goal'
+      },
+      {
+        id: 'timeline',
+        ai: "Almost done! How soon do you want to start?",
+        type: 'options',
+        options: ['Today / tomorrow', 'This week', 'Next week', 'Just exploring'],
+        key: 'timeline'
+      }
+    ];
+
+    function buildDots() {
+      const wrap = document.getElementById('step-dots');
+      wrap.innerHTML = '';
+      for (let i = 0; i < TOTAL_STEPS; i++) {
+        const d = document.createElement('div');
+        d.className = 'dot-step';
+        if (i < state.step) d.classList.add('done');
+        else if (i === state.step) d.classList.add('active');
+        wrap.appendChild(d);
+      }
+    }
+
+    function updateProgress() {
+      document.getElementById('progress').style.width = (state.step / TOTAL_STEPS * 100) + '%';
+      buildDots();
+    }
+
+    function appendBubble(text, who) {
+      const chat = document.getElementById('chat');
+      const row = document.createElement('div');
+      row.className = 'bubble-row ' + who;
+      if (who === 'ai') {
+        const av = document.createElement('div');
+        av.className = 'avatar-ai';
+        av.textContent = '🤖';
+        row.appendChild(av);
+      }
+      const bub = document.createElement('div');
+      bub.className = 'bubble ' + who;
+      bub.innerHTML = text;
+      row.appendChild(bub);
+      chat.appendChild(row);
+      row.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      return bub;
+    }
+
+    function showTyping() {
+      const chat = document.getElementById('chat');
+      const row = document.createElement('div');
+      row.className = 'bubble-row ai';
+      row.id = 'typing-row';
+      const av = document.createElement('div');
+      av.className = 'avatar-ai';
+      av.textContent = '🤖';
+      row.appendChild(av);
+      const bub = document.createElement('div');
+      bub.className = 'bubble ai typing';
+      bub.innerHTML = '<span></span><span></span><span></span>';
+      row.appendChild(bub);
+      chat.appendChild(row);
+      row.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function removeTyping() {
+      const t = document.getElementById('typing-row');
+      if (t) t.remove();
+    }
+
+    function removeInteraction() {
+      const existing = document.getElementById('interaction');
+      if (existing) existing.remove();
+    }
+
+    function showOptions(opts, key) {
+      const chat = document.getElementById('chat');
+      const wrap = document.createElement('div');
+      wrap.className = 'options-row';
+      wrap.id = 'interaction';
+      opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+          btn.classList.add('selected');
+          state.answers[key] = opt;
+          if (key === 'name') state.name = opt;
+          setTimeout(() => {
+            removeInteraction();
+            appendBubble(opt, 'user');
+            nextStep();
+          }, 300);
+        };
+        wrap.appendChild(btn);
+      });
+      chat.appendChild(wrap);
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function showTextInput(placeholder, key) {
+      const chat = document.getElementById('chat');
+      const wrap = document.createElement('div');
+      wrap.className = 'input-row';
+      wrap.id = 'interaction';
+      const inp = document.createElement('input');
+      inp.className = 'chat-input';
+      inp.placeholder = placeholder;
+      inp.type = 'text';
+      inp.autofocus = true;
+      const btn = document.createElement('button');
+      btn.className = 'send-btn';
+      btn.textContent = 'Send';
+      const submit = () => {
+        const val = inp.value.trim();
+        if (!val) return;
+        state.answers[key] = val;
+        if (key === 'name') state.name = val;
+        removeInteraction();
+        appendBubble(val, 'user');
+        nextStep();
+      };
+      btn.onclick = submit;
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      wrap.appendChild(inp);
+      wrap.appendChild(btn);
+      chat.appendChild(wrap);
+      inp.focus();
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function buildPlan() {
+      const { name, topic, level, goal, timeline } = state.answers;
+
+      const planMap = {
+        'C# / .NET': ['OOP fundamentals & class design', 'LINQ & async/await patterns', 'Entity Framework Core & DB ops'],
+        'ASP.NET MVC': ['MVC architecture & routing', 'Razor views & tag helpers', 'EF Core + controller patterns'],
+        'Blazor': ['Component model & lifecycle', 'State management & events', 'JS interop & deployment'],
+        'React': ['JSX, props & hooks (useState/useEffect)', 'API calls & component architecture', 'React Router & real project build'],
+        'Python': ['Python syntax & data types', 'Functions, classes & modules', 'REST APIs with FastAPI/Flask'],
+        'LangChain / AI': ['LLM concepts & prompt engineering', 'Chains, agents & tools in LangChain', 'RAG pipeline with vector stores'],
+      };
+
+      const urgencyMap = {
+        'Today / tomorrow': 'I can likely fit you in within 24 hours.',
+        'This week': 'I have slots available this week.',
+        'Next week': "Let's lock in a time for next week.",
+        'Just exploring': 'No rush — the free intro call has zero commitment.'
+      };
+
+      const goalNote = {
+        'Pass a course / exam': 'We\'ll focus on your syllabus and practice problems.',
+        'Build a project': 'We\'ll work directly on your project from day one.',
+        'Get a job': 'We\'ll prioritize interview-relevant skills and portfolio pieces.',
+        'Upskill at work': 'We\'ll target practical, job-applicable skills fast.'
+      };
+
+      const planItems = planMap[topic] || ['Core concepts', 'Practical exercises', 'Project build'];
+
+      return { name, topic, level, goal, timeline, planItems, urgencyNote: urgencyMap[timeline] || '', goalNote: goalNote[goal] || '' };
+    }
+
+    function buildWhatsAppMsg(plan) {
+      const msg = `Hi Anda! My name is ${plan.name}. I used your lead gen page and I'm interested in ${plan.topic} tutoring. My level: ${plan.level}. Goal: ${plan.goal}. Looking to start: ${plan.timeline}. Can we book a session?`;
+      return 'https://wa.me/27682399185?text=' + encodeURIComponent(msg);
+    }
+
+    function showResult() {
+      updateProgress();
+      const plan = buildPlan();
+      const chat = document.getElementById('chat');
+
+      showTyping();
+      setTimeout(() => {
+        removeTyping();
+
+        const ai1 = appendBubble(`Perfect, ${plan.name}! Let me put together your personalised plan... 🧠`, 'ai');
+
+        setTimeout(() => {
+          showTyping();
+          setTimeout(() => {
+            removeTyping();
+
+            const card = document.createElement('div');
+            card.className = 'result-card';
+            card.innerHTML = `
+              <div class="result-tag">✅ Your learning plan is ready</div>
+              <h2>Your ${plan.topic} roadmap</h2>
+              <p>${plan.goalNote} ${plan.urgencyNote} Here's what we'll cover in your first 3 sessions:</p>
+              <div class="plan-items">
+                ${plan.planItems.map((item, i) => `
+                  <div class="plan-item">
+                    <div class="plan-num">${i + 1}</div>
+                    <div>
+                      <div class="plan-item-text">${item}</div>
+                      <div class="plan-item-sub">~60 min session · hands-on</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="cta-group">
+                <a class="btn-wa" href="${buildWhatsAppMsg(plan)}" target="_blank" rel="noopener">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  Book on WhatsApp — 068 239 9185
+                </a>
+                <a class="btn-call" href="tel:0682399185">
+                  📞 Call instead — 068 239 9185
+                </a>
+              </div>
+              <p class="rate-badge">First intro call is <strong>free</strong> · then <strong>$20 / hour</strong> · online worldwide</p>
+            `;
+            chat.appendChild(card);
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 1200);
+        }, 800);
+      }, 1000);
+    }
+
+    function askQuestion(q) {
+      const text = typeof q.ai === 'function' ? q.ai(state) : q.ai;
+      showTyping();
+      setTimeout(() => {
+        removeTyping();
+        appendBubble(text, 'ai');
+        setTimeout(() => {
+          if (q.type === 'text') {
+            showTextInput(q.placeholder, q.key);
+          } else {
+            showOptions(q.options, q.key);
+          }
+        }, 200);
+      }, 700 + Math.random() * 400);
+    }
+
+    function nextStep() {
+      state.step++;
+      updateProgress();
+      if (state.step >= TOTAL_STEPS) {
+        showResult();
+      } else {
+        askQuestion(questions[state.step]);
+      }
+    }
+
+    function init() {
+      buildDots();
+      askQuestion(questions[0]);
+    }
+
+    init();
+  </script>
+</body>
+</html>
